@@ -11,6 +11,7 @@ def main():
         should_quit = handle_command(user_input)
 
         if should_quit == True:
+            print("Bye! Have a nice day.")
             break
 
 
