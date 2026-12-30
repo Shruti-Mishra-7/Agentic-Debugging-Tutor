@@ -1,4 +1,3 @@
-from openai import OpenAI
 from config.settings import NVIDIA_API_KEY, NVIDIA_MODEL
 from openai import OpenAI, APIConnectionError, RateLimitError, AuthenticationError, APIStatusError
 import logging
@@ -84,6 +83,7 @@ def get_response(prompt):
 
         return response.choices[0].message.content
 
+
     except APIConnectionError:
         return "Connection problem. Please check your internet and try again."
 
@@ -92,9 +92,9 @@ def get_response(prompt):
 
     except AuthenticationError:
         return "Tutor is temporarily unavailable. Please try again later."
+        
     except APIStatusError:
         return "Something went wrong while generating your response."
-
 
     except Exception:
         logger.exception("Unexpected error occurred while generating response.")
@@ -102,6 +102,7 @@ def get_response(prompt):
 
 
 def get_debugging_analysis(code, error_message):
+        
     if not isinstance(code, str) or not isinstance(error_message, str):
         raise TypeError("Code and error message must be strings.")
 
@@ -124,6 +125,23 @@ def get_debugging_analysis(code, error_message):
 
         response_text = response.choices[0].message.content
         analysis = json.loads(response_text)
+
+        required_fields = [
+            "error_type",
+            "root_cause",
+            "concept",
+            "hint_1",
+            "hint_2",
+            "hint_3",
+            "fix_explanation",
+            "fixed_code"
+            ]
+
+        if not all(field in analysis for field in required_fields):
+            raise ValueError("Model response is missing required fields.")
+
+        if not all(isinstance(analysis[field], str) and analysis[field].strip() for field in required_fields):
+            raise ValueError("Model response contains invalid field values.")
 
         return analysis
 
