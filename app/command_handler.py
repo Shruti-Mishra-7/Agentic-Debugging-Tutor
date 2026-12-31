@@ -1,7 +1,6 @@
 from app.ai_provider import get_response
 
 
-
 def handle_command(command, session):
 
     session.update_activity()
