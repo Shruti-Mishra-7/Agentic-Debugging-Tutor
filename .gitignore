@@ -33,3 +33,8 @@ Thumbs.db
 
 # User-specific runtime data
 app/user_data.json
+
+# Node.js / VS Code extension
+node_modules/
+out/
+*.vsix
